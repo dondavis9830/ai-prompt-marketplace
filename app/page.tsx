@@ -1,69 +1,54 @@
+'use client'
+import { Button } from "flowbite-react";
 import Image from "next/image";
+import { Inter } from "next/font/google";
+import Link from "next/link";
+
+const inter = Inter({
+  subsets: ['latin'], // required
+  weight: '400',      // optional for variable fonts
+});
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex justify-evenly items-center min-h-screen bg-pink-100/50 font-serif">
+      {/* left side */}
+      <div className="p-6">
+        <h1 className="px-3 py-1 bg-cyan-200 rounded-full w-50 text-center border-2 border-cyan-700 text-cyan-700 font-serif mb-3">AI Prompt Marketplace</h1>
+        <div >
+          <h1 className="text-5xl mb-2">Discover,create,and share</h1>
+          <h1 className="text-5xl mb-2">powerfull AI prompts</h1>
+          <p className="text-xl mb-2">
+            Save prompt templates for ChatGPT, Midjourney, Claude, and more.
           </p>
+          <h1 className="text-xl mb-3">
+            Search by title, category, tags, and curate your favorite AI
+            workflows.
+          </h1>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="flex gap-5">
+          <Link href={'/prompts'} className="bg-sky-950 hover:bg-sky-700 text-white px-6 py-2 rounded-xl">Browse Prompts</Link>
+          <h1 className="bg-sky-950 hover:bg-sky-700 text-white px-6 py-2 rounded-xl">Add Prompts</h1>
         </div>
-      </main>
+      </div>
+      {/* right side */}
+      <div className="bg-sky-100 p-20 rounded-2xl">
+        <div className="mb-3">
+          <h1 className="bg-sky-950 hover:bg-blue-600 text-white rounded-full w-32 px-3 py-1 text-center">Prompt Status</h1>
+        </div>
+        <div className="flex justify-center items-center gap-8">
+          <div className="bg-sky-400/50 p-5 rounded-2xl shadow-2xl">
+            <h1 className="capitalized mb-4">prompts saved</h1>
+            <h2 className="text-3xl">Create Your </h2>
+            <h2 className="text-3xl">first prompt</h2>
+          </div>
+          <div className="bg-sky-400/50 p-5 rounded-2xl shadow-2xl">
+            <h1 className="capitalized mb-4">Categorized ready</h1>
+            <h2 className="text-3xl">AI copy,Art,</h2>
+            <h2 className="text-3xl">Workflow</h2>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
